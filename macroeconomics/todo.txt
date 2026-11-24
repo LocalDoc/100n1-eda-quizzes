@@ -1,0 +1,8 @@
+module 1 materials: 
+- break up topics to weeks (seminars, slides, and additional materials)
+- practice material from hse
+
+module 2 materials 
+- break up topics to mini test quizzes (seminars, slides, and additional material)
+
+
