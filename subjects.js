@@ -25,5 +25,14 @@ window.SUBJECTS = [
     tag: "ФКН",
     topicsCount: 3,
     accent: "#8acf09"
-  }
+  }, 
+    {
+    id: "matrix-comp",
+    title: "Матричные Вычисления",
+    subtitle: "Теория и практика по темам курса ФЭН 'Матричные Вычисления'.",
+    folder: "./matrix-computation/index.html",
+    tag: "ФЭН",
+    topicsCount: 3,
+    accent: "#09428b"
+  } 
 ];
