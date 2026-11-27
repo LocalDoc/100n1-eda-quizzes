@@ -12,7 +12,7 @@ window.registerTopic({
         String.raw`Матрица $A$ нормальна, а все её собственные значения вещественны и отличны от нуля.`
       ],
       correct: 2,
-      explanation: String.raw`Для существования и единственности $LDL^*$-разложения достаточно эрмитовости $A$ и отличия от нуля всех её угловых миноров $\Delta_k \neq 0$. Разложение Холецкого требует положительной определённости $A$, то есть строго положительных угловых миноров $\Delta_k > 0$ по критерию Сильвестра. Если среди $\Delta_k$ есть отрицательные, $LDL^*$ существует, а Холецкого — нет. У неэрмитовой матрицы $LDL^*$ не может существовать (так как $(LDL^*)^* = LDL^*$), а нулевой угловой минор нарушает достаточное условие теоремы.`
+      explanation: String.raw`Для существования и единственности $LDL^*$-разложения достаточно эрмитовости $A$ и отличия от нуля всех её угловых миноров $\Delta_k \neq 0$. Разложение Холецкого требует положительной определённости $A$, то есть строго положительных угловых миноров $\Delta_k > 0$ по критерию Сильвестра. Если среди $\Delta_k$ есть отрицательные, $LDL^*$ существует, а Холецкого нет. У неэрмитовой матрицы $LDL^*$ не может существовать (так как $(LDL^*)^* = LDL^*$), а нулевой угловой минор нарушает достаточное условие теоремы.`
     },
     {
       type: "theory",
@@ -54,13 +54,13 @@ window.registerTopic({
       type: "theory",
       question: String.raw`Пусть $A = U\Sigma V^*$ — сингулярное разложение матрицы $A \in \mathbb{C}^{m\times n}$, где $U \in U(m)$, $V \in U(n)$, а $\Sigma \in \mathbb{R}^{m\times n}$ содержит сингулярные числа $\sigma_1 \ge \dots \ge \sigma_r > 0$. Какая формула задаёт $A^+$ и как ведёт себя псевдообратная при умножении на ненулевой комплексный скаляр $\alpha \in \mathbb{C}$?`,
       options: [
-        String.raw`$A^+ = U\Sigma^+ V^*$ и $(\alpha A)^+ = \frac{1}{\alpha} A^+$, где $\Sigma^+ \in \mathbb{R}^{m\times n}$ получена заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`,
-        String.raw`$A^+ = V\Sigma^+ U^*$ и $(\alpha A)^+ = \frac{1}{\overline{\alpha}} A^+$, где $\Sigma^+ \in \mathbb{R}^{n\times m}$ получена из $\Sigma^\top$ заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`,
-        String.raw`$A^+ = V^*\Sigma^+ U$ и $(\alpha A)^+ = \frac{1}{|\alpha|} A^+$, где $\Sigma^+ \in \mathbb{R}^{n\times m}$ получена из $\Sigma^\top$ заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`,
-        String.raw`$A^+ = V\Sigma^+ U^*$ и $(\alpha A)^+ = \frac{1}{\alpha} A^+$, где $\Sigma^+ \in \mathbb{R}^{n\times m}$ получена из $\Sigma^\top$ заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`
+        String.raw`$A^+ = U\Sigma^+ V^*$ и $(\alpha A)^+ = \alpha^{-1} A^+$, где $\Sigma^+ \in \mathbb{R}^{m\times n}$ получена заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`,
+        String.raw`$A^+ = V\Sigma^+ U^*$ и $(\alpha A)^+ = (\overline{\alpha})^{-1} A^+$, где $\Sigma^+ \in \mathbb{R}^{n\times m}$ получена из $\Sigma^\top$ заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`,
+        String.raw`$A^+ = V^*\Sigma^+ U$ и $(\alpha A)^+ = |\alpha|^{-1} A^+$, где $\Sigma^+ \in \mathbb{R}^{n\times m}$ получена из $\Sigma^\top$ заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`,
+        String.raw`$A^+ = V\Sigma^+ U^*$ и $(\alpha A)^+ = \alpha^{-1} A^+$, где $\Sigma^+ \in \mathbb{R}^{n\times m}$ получена из $\Sigma^\top$ заменой ненулевых $\sigma_i$ на $1/\sigma_i$.`
       ],
       correct: 3,
-      explanation: String.raw`При переходе к псевдообратной матрицы $U$ и $V$ меняются местами ($A^+ = V\Sigma^+ U^*$), а размерность $\Sigma^+$ становится $n \times m$. Для ненулевого $\alpha \in \mathbb{C}$ выполняется $(\alpha A)^+ = \frac{1}{\alpha} A^+$ без комплексного сопряжения: при подстановке $\frac{1}{\alpha}A^+$ множители $\alpha$ и $\frac{1}{\alpha}$ взаимно сокращаются во всех четырёх условиях Мура — Пенроуза.`
+      explanation: String.raw`При переходе к псевдообратной матрицы $U$ и $V$ меняются местами ($A^+ = V\Sigma^+ U^*$), а размерность $\Sigma^+$ становится $n \times m$. Для ненулевого $\alpha \in \mathbb{C}$ выполняется $(\alpha A)^+ = \alpha^{-1} A^+$ без комплексного сопряжения: при подстановке $\alpha^{-1}A^+$ множители $\alpha$ и $\alpha^{-1}$ взаимно сокращаются во всех четырёх условиях Мура — Пенроуза.`
     },
     {
       type: "theory",
