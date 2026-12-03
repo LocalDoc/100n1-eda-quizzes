@@ -3,34 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>100 и 1 ЭАДовских квизов.</title>
+  <title>100 и 1 ЭАДовский предмет · 100n1 EDA Subjects</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=PT+Mono&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./assets/hub.css" />
 </head>
 <body>
   <header class="hub-header">
     <div class="hub-container">
-      <h1>100 и 1 ЭАДовских квизов.</h1>
-      <p>Проект, пытающийся облегчить переход от изучения нового материала по лекциям или учебникам к решению задач среднего уровня сложности.</p>
+      <div class="header-sheet">
+        <div class="header-copy">
+          <h1>100 и 1 ЭАДовский предмет</h1>
+          <p>
+            Личная база знаний по курсам ЭАД: теория,квизы и разбор задач.
+          </p>
+          <div class="header-meta-row">
+            <button
+              type="button"
+              id="soundToggle"
+              class="sound-toggle"
+              aria-pressed="true"
+              aria-label="Переключить звук бумаги"
+              title="Звук бумаги: вкл"
+            >🔊</button>
+            <span id="drawerSummary" class="drawer-count-note"></span>
+          </div>
+        </div>
+
+        <figure class="polaroid-frame">
+          <img
+            src="./assets/header-logo.png"
+            alt="Логотип 100n1 EDA Subjects"
+            class="hub-header-img"
+            width="612"
+            height="571"
+          />
+        </figure>
+      </div>
     </div>
-    <img src="./assets/header-logo.png" alt="Логотип" class="hub-header-img" width="612" height="571" />
-    </div> 
   </header>
 
   <main class="hub-container">
     <div class="controls">
-      <input
-        type="search"
-        id="searchInput"
-        class="search-input"
-        placeholder="Поиск предмета или темы..."
-        autocomplete="off"
-      />
-      <div id="tagBar" class="tag-bar"></div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          aria-label="Поиск предмета или направления"
+          placeholder="Название предмета или направления..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="tagBar" class="tag-bar" role="tablist" aria-label="Разделы картотеки"></div>
     </div>
 
-    <section id="subjectGrid" class="subject-grid"></section>
+    <div class="drawer-shell">
+      <section id="subjectGrid" class="subject-grid" aria-label="Папки предметов"></section>
+    </div>
   </main>
 
+  <script src="./assets/paper-sounds.js"></script>
   <script src="./subjects.js"></script>
   <script>
     (function () {
@@ -38,18 +77,48 @@
       const grid = document.getElementById("subjectGrid");
       const searchInput = document.getElementById("searchInput");
       const tagBar = document.getElementById("tagBar");
+      const soundToggle = document.getElementById("soundToggle");
+      const drawerSummary = document.getElementById("drawerSummary");
 
       let activeTag = "Все";
 
+      function playSound(name) {
+        if (window.PaperAudio) window.PaperAudio.play(name);
+      }
+
+      function syncSoundButton() {
+        const enabled = window.PaperAudio ? window.PaperAudio.isEnabled() : false;
+        soundToggle.textContent = enabled ? "🔊" : "🔇";
+        soundToggle.title = enabled ? "Звук бумаги: вкл" : "Звук бумаги: выкл";
+        soundToggle.setAttribute("aria-pressed", String(enabled));
+        soundToggle.classList.toggle("muted", !enabled);
+      }
+
+      soundToggle.addEventListener("click", () => {
+        if (window.PaperAudio) window.PaperAudio.toggle();
+        syncSoundButton();
+      });
+      document.addEventListener("paperaudio:change", syncSoundButton);
+      syncSoundButton();
+
+      const totalTopics = subjects.reduce((sum, s) => sum + (Number(s.topicsCount) || 0), 0);
+      drawerSummary.textContent = `Папок в ящике: ${subjects.length} · Тем: ${totalTopics}`;
+
       function getSavedProgress(subjectId) {
         try {
+          const revRaw = localStorage.getItem("subject_reviewed_" + subjectId);
+          if (revRaw) {
+            const rev = JSON.parse(revRaw);
+            const count = Object.keys(rev || {}).length;
+            if (count > 0) return `Просмотрено: ${count}`;
+          }
           const raw = localStorage.getItem("quiz_progress_" + subjectId);
           if (!raw) return null;
           const data = JSON.parse(raw);
           const answered = Object.keys(data.answers || {}).length;
           if (!answered) return null;
           const correct = Object.values(data.answers).filter((a) => a.isCorrect).length;
-          return `Решено: ${answered} (верно: ${correct})`;
+          return `Пройдено: ${answered} (верно: ${correct})`;
         } catch {
           return null;
         }
@@ -60,12 +129,18 @@
         tagBar.innerHTML = "";
         tags.forEach((tag) => {
           const btn = document.createElement("button");
+          btn.type = "button";
+          btn.role = "tab";
+          btn.setAttribute("aria-selected", String(tag === activeTag));
           btn.className = "tag-btn" + (tag === activeTag ? " active" : "");
           btn.textContent = tag;
           btn.onclick = () => {
-            activeTag = tag;
-            renderTags();
-            renderGrid();
+            if (activeTag !== tag) {
+              playSound("tabClick");
+              activeTag = tag;
+              renderTags();
+              renderGrid();
+            }
           };
           tagBar.appendChild(btn);
         });
@@ -84,29 +159,54 @@
 
         grid.innerHTML = "";
         if (!filtered.length) {
-          grid.innerHTML = '<div class="empty-state">Ничего не найдено по вашему запросу.</div>';
+          grid.innerHTML = '<div class="empty-state">В ящике нет папок по вашему запросу.</div>';
           return;
         }
 
-        filtered.forEach((s) => {
+        filtered.forEach((s, idx) => {
           const card = document.createElement("a");
           card.href = s.folder;
           card.className = "subject-card";
-          card.style.setProperty("--card-accent", s.accent || "#2563eb");
+          card.style.setProperty("--card-accent", s.accent || "#1e4b7a");
 
+          const folderNo = String(idx + 1).padStart(2, "0");
           const progress = getSavedProgress(s.id);
+
           card.innerHTML = `
-            <div class="card-top">
-              <span class="card-tag">${s.tag}</span>
-              <span class="card-topics">Тем: ${s.topicsCount}</span>
-            </div>
-            <h2>${s.title}</h2>
-            <p>${s.subtitle}</p>
-            <div class="card-footer">
-              <span>Открыть квиз →</span>
-              <span class="progress-pill">${progress || "Не начато"}</span>
+            <span class="folder-tab">
+              <span>${s.tag}</span>
+              <span class="folder-num">№${folderNo}</span>
+            </span>
+            <span class="folder-pages" aria-hidden="true"></span>
+            <div class="folder-body">
+              <div class="card-top">
+                <span class="card-topics">Тем: ${s.topicsCount}</span>
+              </div>
+              <div class="folder-label-slip">
+                <h2>${s.title}</h2>
+                <p>${s.subtitle}</p>
+              </div>
+              <div class="card-footer">
+                <span class="open-cue">Открыть папку →</span>
+                ${progress ? `<span class="progress-pill">${progress}</span>` : ""}
+              </div>
             </div>
           `;
+
+          card.addEventListener("mouseenter", () => playSound("rustle"));
+          card.addEventListener("focus", () => playSound("rustle"));
+          card.addEventListener("click", (e) => {
+            // Let ctrl/cmd/shift/middle-click work natively
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            playSound("folderOpen");
+            card.classList.add("opening");
+            const targetHref = card.href;
+            setTimeout(() => {
+              window.location.href = targetHref;
+            }, 140);
+          });
+
           grid.appendChild(card);
         });
       }

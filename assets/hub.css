@@ -1,195 +1,633 @@
 :root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --muted: #64748b;
-  --primary: #0969DA;
-  --radius: 14px;
+  /* Dark walnut/oak wood palette inspired by the desk in header-logo.png (#4a2d01) */
+  --wood-deepest: #1e1205;
+  --wood-deep: #2a1907;
+  --wood-base: #3a230a;
+  --wood-mid: #4a2d0c;
+  --wood-warm: #5c3914;
+  --wood-rim: #70471c;
+  --wood-highlight: #875928;
+
+  /* Drawer interior */
+  --drawer-well: #261606;
+  --drawer-well-mid: #321d08;
+
+  /* Paper & Manila Folders (kept crisp paper-y) */
+  --paper: #faf5e8;
+  --paper-bright: #fdfaf2;
+  --manila-top: #f5ebd4;
+  --manila-bot: #eadab8;
+  --manila-edge: #c7b084;
+
+  /* Text on wood */
+  --wood-ink: #f6ecd7;
+  --wood-ink-soft: #d5c2a0;
+  --wood-ink-faint: #ad946e;
+
+  /* Ink on paper */
+  --ink: #241e18;
+  --ink-soft: #5a4f42;
+  --ink-faint: #847766;
+  --rule: #d6c8ae;
+  --stamp-blue: #1e4b7a;
+  --stamp-rust: #9b3d20;
+  --brass: #c9a156;
+
+  --font-serif: "Literata", "PT Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "PT Mono", "Courier New", Courier, monospace;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--wood-deep);
+}
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  background-color: var(--wood-base);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(118, 76, 28, 0.34) 0%, rgba(28, 16, 4, 0.65) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 175, 0.022) 0px,
+      rgba(255, 224, 175, 0.022) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(16, 8, 2, 0.14) 0px,
+      rgba(16, 8, 2, 0.14) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  color: var(--wood-ink);
+  line-height: 1.55;
   min-height: 100vh;
+  position: relative;
 }
 
-.hub-header {
-  background: linear-gradient(135deg, #3e4764 0%, #3e4764 100%);
-  color: #fff;
-  padding: 2.5rem 1.5rem 0;
-  overflow: hidden;
+/* Subtle organic grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
 }
 
 .hub-container {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.4rem;
 }
 
-.hub-header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
-.hub-header p { color: #cbd5e1; max-width: 620px; font-size: 1rem; }
-
+/* ── Dark Wood Desk Header ────────────────────────────── */
 .hub-header {
-  /* Keep your current background & text color; set bottom padding to 0 */
-  padding: 2.5rem 1.5rem 0;
-  overflow: hidden;
+  padding: 1.9rem 0 1.55rem;
+  background: linear-gradient(180deg, #2b1907 0%, #3d250b 55%, #341f09 100%);
+  border-bottom: 2px solid var(--wood-rim);
+  box-shadow: 0 10px 26px -14px rgba(10, 5, 1, 0.78);
+  position: relative;
 }
 
-.hub-header .hub-container {
+.hub-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  border-bottom: 1px solid rgba(201, 161, 86, 0.22);
+  pointer-events: none;
+}
+
+.header-sheet {
+  background: linear-gradient(180deg, rgba(74, 45, 12, 0.78) 0%, rgba(54, 32, 8, 0.85) 100%);
+  border: 1px solid var(--wood-rim);
+  border-radius: 5px;
+  padding: 1.45rem 1.85rem;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 198, 134, 0.14),
+    0 12px 28px -14px rgba(10, 5, 0, 0.75);
   display: flex;
-  align-items: stretch;      /* Both columns stretch to the bottom edge of the header */
+  align-items: center;
   justify-content: space-between;
-  gap: 2.5rem;
+  gap: 2rem;
+  position: relative;
 }
 
-.hub-title-col {
+.header-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201, 161, 86, 0.2);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.header-copy {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hub-header h1 {
+  font-size: clamp(1.8rem, 3.3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--wood-ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.55rem;
+  text-shadow: 0 2px 4px rgba(15, 8, 1, 0.45);
+}
+
+.hub-header p {
+  color: var(--wood-ink-soft);
+  max-width: 600px;
+  font-size: 0.98rem;
+  margin-bottom: 1rem;
+}
+
+.header-meta-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;   /* Use "center" if you want the image centered under the title */
-  flex: 0 1 420px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
 }
 
-.hub-title-col h1 {
-  margin-bottom: 0.75rem;
+/* Compact icon-only sound toggle */
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--wood-ink);
+  background: linear-gradient(180deg, #563512 0%, #42270b 100%);
+  border: 1px solid var(--wood-highlight);
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 174, 0.16),
+    0 2px 5px rgba(12, 6, 1, 0.45);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.sound-toggle:hover {
+  background: linear-gradient(180deg, #674018 0%, #4e2f0e 100%);
+  border-color: var(--brass);
+  transform: translateY(-1px);
+}
+
+.sound-toggle.muted {
+  opacity: 0.65;
+  background: #331e09;
+  border-color: var(--wood-warm);
+}
+
+.drawer-count-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--wood-ink-faint);
+}
+
+/* Framed desk keepsake photo for header-logo.png */
+.polaroid-frame {
+  flex-shrink: 0;
+  background: #f6eedc;
+  padding: 0.45rem;
+  border: 1px solid #c9b48c;
+  border-radius: 2px;
+  box-shadow: 0 12px 24px -10px rgba(8, 4, 0, 0.78);
+  transform: rotate(2.4deg);
+  transition: transform 0.22s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.polaroid-frame::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 52px;
+  height: 16px;
+  background: rgba(235, 219, 178, 0.78);
+  border: 1px solid rgba(176, 152, 108, 0.45);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02);
 }
 
 .hub-header-img {
-  display: block;            /* Eliminates the ~5px baseline gap browsers add under inline images */
-  height: 115px;             /* Scales 612x571 proportionally; adjust height to taste */
+  display: block;
+  height: 120px;
   width: auto;
-  margin-top: auto;          /* Pushes the image to the bottom edge even if the right text is taller */
+  border: 1px solid rgba(45, 32, 16, 0.28);
 }
 
-.hub-description {
-  flex: 1;
-  max-width: 560px;
-  padding-top: 0.4rem;
-  padding-bottom: 2.5rem;    /* Preserves breathing room below the description text */
-}
-
-@media (max-width: 700px) {
-  .hub-header .hub-container {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .hub-title-col {
-    flex: auto;
-  }
-
-  .hub-description {
-    padding-top: 0;
-  }
-}
-
+/* ── Search & Index Divider Controls ──────────────────── */
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-  margin: 1.75rem 0 1.5rem;
+  gap: 0.85rem 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 1.55rem 0 0;
+  padding: 0 0.35rem;
+}
+
+.search-wrap {
+  flex: 1 1 280px;
+  max-width: 440px;
+  position: relative;
 }
 
 .search-input {
-  flex: 1 1 260px;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  width: 100%;
+  padding: 0.62rem 0.9rem 0.62rem 2.25rem;
+  border: 1px solid var(--wood-rim);
+  border-bottom: 2px solid var(--wood-highlight);
+  border-radius: 3px;
+  font-family: var(--font-serif);
   font-size: 0.95rem;
-  background: var(--surface);
+  color: var(--wood-ink);
+  background: rgba(34, 19, 6, 0.72);
   outline: none;
+  box-shadow: inset 0 2px 5px rgba(10, 5, 0, 0.45);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
-.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
 
-.tag-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.search-input::placeholder {
+  color: var(--wood-ink-faint);
+  font-style: italic;
+}
+
+.search-input:focus {
+  border-color: var(--brass);
+  background: rgba(28, 16, 5, 0.88);
+  box-shadow: 0 0 0 3px rgba(201, 161, 86, 0.18);
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--wood-ink-faint);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* Physical Divider Tabs sitting atop the wooden drawer rim */
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: flex-end;
+}
 
 .tag-btn {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 999px;
-  font-size: 0.85rem;
+  position: relative;
+  top: 2px;
+  padding: 0.46rem 0.95rem 0.52rem;
+  border: 1px solid var(--wood-rim);
+  border-bottom: none;
+  background: #3d250b;
+  border-radius: 7px 7px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   cursor: pointer;
-  color: var(--muted);
-  transition: all 0.15s;
-}
-.tag-btn.active, .tag-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
+  color: var(--wood-ink-soft);
+  transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
 }
 
+.tag-btn:hover {
+  background: #4e3010;
+  color: var(--wood-ink);
+  transform: translateY(-2px);
+}
+
+.tag-btn.active {
+  background: var(--wood-mid);
+  color: #fff6e2;
+  font-weight: 700;
+  border-color: var(--wood-highlight);
+  box-shadow: 0 -2px 8px rgba(10, 5, 0, 0.35);
+  z-index: 2;
+}
+
+/* ── Dark Wood Filing Cabinet Drawer Container ────────── */
+.drawer-shell {
+  margin-top: 0;
+  margin-bottom: 3.2rem;
+  background:
+    linear-gradient(180deg, #211204 0%, #2c1807 24px, #331d08 100%);
+  border: 2px solid var(--wood-highlight);
+  border-radius: 4px 4px 10px 10px;
+  padding: 2.2rem 1.55rem 2.3rem;
+  box-shadow:
+    inset 0 18px 34px -10px rgba(8, 3, 0, 0.82),
+    inset 0 0 0 8px rgba(74, 45, 12, 0.58),
+    0 22px 42px -18px rgba(6, 2, 0, 0.85);
+  position: relative;
+}
+
+/* Carved wood side rails inside the drawer */
+.drawer-shell::before,
+.drawer-shell::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 7px;
+  background: linear-gradient(90deg, rgba(16, 8, 1, 0.55), rgba(145, 98, 44, 0.25));
+  border-radius: 2px;
+  pointer-events: none;
+}
+.drawer-shell::before { left: 8px; }
+.drawer-shell::after { right: 8px; }
+
+/* ── Manila Folder Cards Grid (Kept Crisp Paper Look) ─── */
 .subject-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.25rem;
-  padding-bottom: 3rem;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 2.35rem 1.55rem;
+  padding-top: 0.85rem;
 }
 
 .subject-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  color: inherit;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--card-accent, var(--primary));
-  border-radius: var(--radius);
-  padding: 1.35rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: var(--ink);
+  padding-top: 26px; /* room for protruding folder tab */
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+  outline: none;
 }
 
-.subject-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+/* Folder Back Lip + Tab */
+.folder-tab {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  height: 29px;
+  padding: 0 0.9rem 0 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(180deg, #efe1c2 0%, #e4d0a6 100%);
+  border: 1px solid var(--manila-edge);
+  border-bottom: none;
+  border-radius: 8px 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  box-shadow: 0 -2px 6px rgba(10, 5, 0, 0.35);
+  z-index: 1;
+}
+
+/* Color-coded archival strip on each folder tab */
+.folder-tab::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--card-accent, var(--stamp-blue));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.folder-num {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+/* Stagger tabs subtly across columns so it feels like a real drawer */
+.subject-card:nth-child(3n + 2) .folder-tab {
+  left: 56px;
+}
+.subject-card:nth-child(3n) .folder-tab {
+  left: 32px;
+}
+
+/* Peeking paper sheets tucked inside the folder */
+.folder-pages {
+  position: absolute;
+  top: 19px;
+  left: 10px;
+  right: 10px;
+  height: 16px;
+  background: #fdfaf2;
+  border: 1px solid #d5cab3;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 -2px 5px rgba(10, 5, 0, 0.25);
+  z-index: 2;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-pages::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 8px;
+  right: 16px;
+  height: 10px;
+  background: #f6f0e1;
+  border: 1px solid #d8cdb7;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  z-index: -1;
+}
+
+/* Main Manila Folder Front Flap */
+.folder-body {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--manila-top) 0%, var(--manila-bot) 100%);
+  border: 1px solid var(--manila-edge);
+  border-top: 3px solid var(--card-accent, var(--stamp-blue));
+  border-radius: 3px 7px 6px 6px;
+  padding: 1.2rem 1.25rem 1.05rem;
+  box-shadow:
+    0 2px 0 rgba(90, 68, 38, 0.42),
+    0 12px 24px -10px rgba(6, 2, 0, 0.72),
+    inset 0 1px 0 rgba(255, 253, 244, 0.78);
+  transition: box-shadow 0.22s ease, background 0.22s ease;
+}
+
+/* Subtle horizontal folder fold crease */
+.folder-body::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(132, 108, 72, 0.22), transparent);
+  pointer-events: none;
+}
+
+/* Rummaging Hover / Focus Lift Effect */
+.subject-card:hover,
+.subject-card:focus-visible {
+  transform: translateY(-9px);
+}
+
+.subject-card:hover .folder-pages,
+.subject-card:focus-visible .folder-pages {
+  transform: translateY(-7px) rotate(-0.6deg);
+}
+
+.subject-card:hover .folder-body,
+.subject-card:focus-visible .folder-body {
+  background: linear-gradient(180deg, #fbf4e3 0%, #f1e3c4 100%);
+  box-shadow:
+    0 4px 0 rgba(90, 68, 38, 0.4),
+    0 22px 34px -12px rgba(6, 2, 0, 0.85),
+    inset 0 1px 0 rgba(255, 253, 246, 0.92);
+}
+
+.subject-card:focus-visible .folder-body {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.subject-card.opening {
+  transform: translateY(-16px) scale(1.015);
 }
 
 .card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
 }
 
-.card-tag {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
+.card-topics {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  padding: 0.14rem 0.48rem;
+  background: rgba(255, 252, 242, 0.68);
+  border: 1px dashed rgba(130, 108, 74, 0.44);
+  border-radius: 2px;
 }
 
-.card-topics { font-size: 0.8rem; color: var(--muted); }
+/* Paper Title Slip glued onto the folder cover */
+.folder-label-slip {
+  background: var(--paper-bright);
+  border: 1px solid rgba(188, 170, 138, 0.78);
+  border-radius: 2px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.95rem;
+  flex-grow: 1;
+  box-shadow: 0 1px 2px rgba(68, 52, 28, 0.08);
+  position: relative;
+}
 
-.subject-card h2 { font-size: 1.25rem; margin-bottom: 0.45rem; }
-.subject-card p { font-size: 0.9rem; color: var(--muted); flex-grow: 1; margin-bottom: 1.1rem; }
+.folder-label-slip h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.28;
+  margin-bottom: 0.35rem;
+}
+
+.folder-label-slip p {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
 
 .card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 0.85rem;
-  border-top: 1px solid #f1f5f9;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--card-accent, var(--primary));
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(130, 108, 74, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.open-cue {
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.subject-card:hover .open-cue {
+  color: var(--stamp-rust);
+  transform: translateX(3px);
 }
 
 .progress-pill {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 0.72rem;
+  color: #215935;
+  background: rgba(235, 246, 238, 0.88);
+  padding: 0.14rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid rgba(37, 100, 59, 0.38);
 }
 
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 3rem 1rem;
-  color: var(--muted);
+  padding: 2.8rem 1.2rem;
+  background: var(--paper);
+  border: 1px dashed var(--manila-edge);
+  border-radius: 4px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 740px) {
+  .header-sheet {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.2rem;
+    gap: 1.25rem;
+  }
+
+  .polaroid-frame {
+    align-self: flex-end;
+  }
+
+  .hub-header-img {
+    height: 98px;
+  }
+
+  .drawer-shell {
+    padding: 1.5rem 0.95rem 1.8rem;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .subject-card:nth-child(n) .folder-tab {
+    left: 14px;
+  }
 }

@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Загрузка квиза...</title>
+  <title>Открытие папки... — 100n1 EDA Subjects</title>
+
+  <!-- Paper-inspired typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=PT+Mono&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Shared Styles -->
   <link rel="stylesheet" href="../assets/quiz.css" />
@@ -14,25 +22,30 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
-  <!-- 1. Load the shared quiz engine -->
+  <!-- 1. Load paper sound effects & shared subject engine -->
+  <script src="../assets/paper-sounds.js"></script>
   <script src="../assets/quiz-engine.js"></script>
 
-  <!-- 2. Load topic files (ADD NEW TOPICS HERE — 1 line per topic) -->
+  <!-- 2. Theory: Lectures (add ./theory/*.js files here) -->
+  <!-- <script src="./theory/01-lecture.js"></script> -->
+
+  <!-- 3. Practice: Seminars (add ./practice/*.js files here) -->
+  <!-- <script src="./practice/01-seminar.js"></script> -->
+
+  <!-- 4. Quizzes: Flashcards (existing ./topics/*.js load as flashcards automatically) -->
   <script src="./topics/01-func-dist.js"></script>
   <script src="./topics/02-euler-trans.js"></script>
   <script src="./topics/03-euler-suff.js"></script>
   <script src="./topics/04-simple-pon.js"></script>
   <script src="./topics/05-complex-pon.js"></script>
 
-  <!-- 3. Configure this subject -->
+  <!-- 5. Configure this subject -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      window.initQuizApp({
+      window.initSubjectApp({
         id: "dynamic-optimization",       // Unique slug (used to save progress in localStorage)
         title: "Динамическая Оптимизация",
-        subtitle: "Теория и практика по темам курса ФЭН 'Динамическая Оптимизация в Экономике и Финансах'.",
-        timedCount: 10,               // Questions in Timed Mini-Quiz
-        timedMinutes: 15              // Duration in minutes
+        subtitle: "Теория и практика по темам курса ФЭН 'Динамическая Оптимизация в Экономике и Финансах'."
       });
     });
   </script>
