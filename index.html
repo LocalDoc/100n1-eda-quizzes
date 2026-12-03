@@ -104,26 +104,6 @@
       const totalTopics = subjects.reduce((sum, s) => sum + (Number(s.topicsCount) || 0), 0);
       drawerSummary.textContent = `Папок в ящике: ${subjects.length} · Тем: ${totalTopics}`;
 
-      function getSavedProgress(subjectId) {
-        try {
-          const revRaw = localStorage.getItem("subject_reviewed_" + subjectId);
-          if (revRaw) {
-            const rev = JSON.parse(revRaw);
-            const count = Object.keys(rev || {}).length;
-            if (count > 0) return `Просмотрено: ${count}`;
-          }
-          const raw = localStorage.getItem("quiz_progress_" + subjectId);
-          if (!raw) return null;
-          const data = JSON.parse(raw);
-          const answered = Object.keys(data.answers || {}).length;
-          if (!answered) return null;
-          const correct = Object.values(data.answers).filter((a) => a.isCorrect).length;
-          return `Пройдено: ${answered} (верно: ${correct})`;
-        } catch {
-          return null;
-        }
-      }
-
       function renderTags() {
         const tags = ["Все", ...new Set(subjects.map((s) => s.tag))];
         tagBar.innerHTML = "";
@@ -170,7 +150,6 @@
           card.style.setProperty("--card-accent", s.accent || "#1e4b7a");
 
           const folderNo = String(idx + 1).padStart(2, "0");
-          const progress = getSavedProgress(s.id);
 
           card.innerHTML = `
             <span class="folder-tab">
@@ -188,7 +167,6 @@
               </div>
               <div class="card-footer">
                 <span class="open-cue">Открыть папку →</span>
-                ${progress ? `<span class="progress-pill">${progress}</span>` : ""}
               </div>
             </div>
           `;

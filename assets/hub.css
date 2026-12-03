@@ -581,15 +581,6 @@ body::before {
   transform: translateX(3px);
 }
 
-.progress-pill {
-  font-size: 0.72rem;
-  color: #215935;
-  background: rgba(235, 246, 238, 0.88);
-  padding: 0.14rem 0.5rem;
-  border-radius: 2px;
-  border: 1px solid rgba(37, 100, 59, 0.38);
-}
-
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
