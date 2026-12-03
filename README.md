@@ -2,7 +2,7 @@
 
 Личная база знаний по курсам ЭАД: теория, квизы и разбор задач.
 
-Ссылка на GitHub Pages: [https://localdoc.github.io/100n1-eda-subjects/](https://localdoc.github.io/100n1-eda-subjects/)
+Ссылка на GitHub Pages: [https://localdoc.github.io/100n1-eda-quizzes/](https://localdoc.github.io/100n1-eda-quizzes/)
 
 Со мной можно связаться [здесь](https://t.me/local_dan).
 
