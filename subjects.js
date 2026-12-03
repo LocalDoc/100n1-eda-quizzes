@@ -25,5 +25,14 @@ window.SUBJECTS = [
     tag: "ФКН",
     topicsCount: 3,
     accent: "#8acf09"
+  }, 
+    {
+    id: "data-engin",
+    title: "Data Engineering ",
+    subtitle: "Теория и практика по темам курса ФКН 'Data Engineering'.",
+    folder: "./data-engineering/index.html",
+    tag: "ФКН",
+    topicsCount: 3,
+    accent: "#0c7961"
   }
 ];
