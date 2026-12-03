@@ -35,4 +35,23 @@ window.SUBJECTS = [
     topicsCount: 3,
     accent: "#09428b"
   } 
+  },
+    {
+    id: "macroeconomics",
+    title: "АКОС",
+    subtitle: "Теория и практика по темам курса ФЭН 'Макроэкономика 2'.",
+    folder: "./macroeconomics/index.html",
+    tag: "ФЭН",
+    topicsCount: 3,
+    accent: "#6b4205"
+  }, 
+    {
+    id: "data-engin",
+    title: "Data Engineering ",
+    subtitle: "Теория и практика по темам курса ФКН 'Data Engineering'.",
+    folder: "./data-engineering/index.html",
+    tag: "ФКН",
+    topicsCount: 3,
+    accent: "#0c7961"
+  }
 ];
